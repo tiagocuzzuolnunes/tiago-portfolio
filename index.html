@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tiago Tiradentes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body { overflow: hidden; background: #000; }
+
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 48px;
+            z-index: 10;
+        }
+
+        .nav-logo {
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        #overlay-top {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            text-align: center;
+            pointer-events: none;
+            text-shadow: 0 0 40px rgba(0,0,0,0.6);
+        }
+
+        #overlay-top-italic{
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        #overlay-middle {
+            position: absolute;
+            width: 90%;
+            bottom: 16%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            text-align: center;
+            pointer-events: none;
+            text-shadow: 0 0 40px rgba(0,0,0,0.6);
+        }
+
+        #overlay-bottom {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.45);
+            font-size: 0.72rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-align: center;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        /* About overlay */
+        #about-overlay {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10vw;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        #about-overlay.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .about-close {
+            position: absolute;
+            top: 28px;
+            right: 48px;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.5);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .about-close:hover { color: #fff; }
+
+        .about-line {
+            width: 40px;
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+            margin-bottom: 48px;
+        }
+
+        .about-label {
+            color: rgba(255,255,255,0.35);
+            font-size: 0.7rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .about-name {
+            color: #fff;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            line-height: 1.1;
+            margin-bottom: 48px;
+        }
+
+        .about-name em {
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .about-bio {
+            color: rgba(255,255,255,0.55);
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 0.04em;
+            line-height: 1.9;
+            max-width: 520px;
+            margin-bottom: 64px;
+        }
+
+        .about-contacts {
+            display: flex;
+            gap: 40px;
+        }
+
+        .about-contacts a {
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .about-contacts a:hover { color: #fff; }
+    </style>
+</head>
+<body>
+    <nav>
+        <span class="nav-logo">Tiago Tiradentes</span>
+        <ul class="nav-links">
+            <li><a href="#" id="about-link">About</a></li>
+            <li><a href="#">Projects</a></li>
+        </ul>
+    </nav>
+
+    <div id="about-overlay">
+        <button class="about-close" id="about-close">Close</button>
+        <div class="about-line"></div>
+        <p class="about-label">About</p>
+        <h1 class="about-name">Tiago<br><em>Tiradentes</em></h1>
+        <p class="about-bio">
+            Web developer focused on crafting clean, purposeful digital experiences.
+            I work across the full stack — from thoughtful interfaces to solid back-end architecture —
+            with a preference for simplicity over noise.
+        </p>
+        <div class="about-contacts">
+            <a href="mailto:hello@tiago.dev">Email</a>
+            <a href="#" target="_blank">LinkedIn</a>
+            <a href="#" target="_blank">GitHub</a>
+        </div>
+    </div>
+
+    <div id="overlay-top">In a <span id="overlay-top-italic">world</span> of possibilities,</div>
+    <div id="overlay-middle">your company needs the best in web development</div>
+    <div id="overlay-bottom">Scroll to explore</div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+    <script>
+        const overlay = document.getElementById('about-overlay');
+        document.getElementById('about-link').addEventListener('click', e => {
+            e.preventDefault();
+            overlay.classList.add('visible');
+        });
+        document.getElementById('about-close').addEventListener('click', () => {
+            overlay.classList.remove('visible');
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') overlay.classList.remove('visible');
+        });
+    </script>
+</body>
+</html>
